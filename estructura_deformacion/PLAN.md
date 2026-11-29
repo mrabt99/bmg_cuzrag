@@ -43,7 +43,7 @@ Escrito el 17/11/2026. Es un análisis en curso: nada pasa a la bitácora hasta 
 - **Costo:** ~170 000 pasos por réplica ≈ 10–12 min → 40 jobs ≈ 8 h-nodo (`standby`). Se puede empezar por 2e10 y 1e12 (20 jobs).
 - **Análisis:** mapa de propensión; propensión contra descriptores (ico, FK, volumen, CN, q6, entorno a 6 Å), con R² o AUC; ¿la propensión de los icosaedros cambia con la tasa de enfriamiento?
 
-### 2c. Vidrios independientes (jobs; caro; decidir después de 2a/2b) — CHEQUEO SIN JOBS HECHO 18/11/2026 (README, "Etapa 2c"): solo haría falta para la densidad; NO en Negishi (cluster institucional si se hace)
+### 2c. Vidrios independientes (jobs; caro; decidir después de 2a/2b) — HECHA 29/11/2026: 3 vidrios por tasa (Negishi + 2 réplicas en sol67, `bmg_cuzrag/replicas/`, README sección 6). El chequeo sin jobs por octantes (18/11) sobrestimó ~7× la variación de densidad: ρ sí se resuelve entre tasas vecinas (README, "Etapa 2c", corrección del 29/11)
 - Para afirmar que algo cambia con la tasa de enfriamiento hacen falta ≥ 3 vidrios por tasa, enfriados desde configuraciones de líquido distintas (nueva semilla a 2000 K, con el mismo protocolo).
 - **Costo por vidrio:** 1e12 ≈ 11 h (rampa + relajación de 10 ns); 1e11 ≈ 25 h; 2e10 ≈ 90 h. Razonable: +2 vidrios de 1e12 y +2 de 1e11 (~70 h-nodo); 2e10 solo si hace falta.
 - Sirve también al resto de la tesis (barras de error entre muestras en Tg, estructura, κ).
