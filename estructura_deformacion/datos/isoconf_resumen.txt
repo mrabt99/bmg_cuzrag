@@ -1,0 +1,4 @@
+2e10: K=10 confiab 0.633 techo 0.825 R_p 0.358 [0.278,0.440] R2 0.009/0.005 explica 0.014 | q: confiab 0.883 R2 0.084/0.061 explica 0.095 | AUC 0.586 dAUC_ico +0.0195
+1e11: K=10 confiab 0.620 techo 0.817 R_p 0.369 [0.299,0.454] R2 0.010/0.007 explica 0.016 | q: confiab 0.885 R2 0.076/0.054 explica 0.086 | AUC 0.598 dAUC_ico +0.0179
+1e12u: K=10 confiab 0.571 techo 0.794 R_p 0.515 [0.429,0.605] R2 0.012/0.009 explica 0.021 | q: confiab 0.872 R2 0.079/0.059 explica 0.090 | AUC 0.600 dAUC_ico +0.0153
+qgrad_ext: K=10 confiab 0.666 techo 0.836 R_p 0.301 [0.252,0.351] R2 0.015/0.009 explica 0.023 | q: confiab 0.885 R2 0.109/0.078 explica 0.123 | AUC 0.602 dAUC_ico +0.0256

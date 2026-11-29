@@ -1,0 +1,45 @@
+# Chequeo por octantes (2c sin jobs). sd(caja) = dispersión esperada entre vidrios independientes de la misma tasa (estructural, sin ruido térmico, corregida por composición local)
+## 300 K: sd(caja) con 8 / 64 regiones, y diferencias entre vidrios en unidades de sd de la diferencia (sqrt(2)·sd(caja), con 64 regiones)
+Ep [meV/at]: 2e10 -4837.2633 ± 0.2943/0.2688; 1e11 -4834.1838 ± 0.2905/0.3116; 1e12u -4830.1628 ± 0.3478/0.3600; qgrad_ext -4840.8911 ± 0.3071/0.2765
+    1e12u - 1e11: +4.0210 meV/at = +8.4 sd
+    1e11 - 2e10: +3.0795 meV/at = +7.5 sd
+    2e10 - qgrad_ext: +3.6277 meV/at = +9.4 sd
+    1e12u - 2e10: +7.1005 meV/at = +15.8 sd
+VN [Å3/at]: 2e10 17.5386 ± 0.0092/0.0071; 1e11 17.5500 ± 0.0065/0.0076; 1e12u 17.5615 ± 0.0085/0.0086; qgrad_ext 17.5228 ± 0.0085/0.0077
+    1e12u - 1e11: +0.0115 Å3/at = +1.0 sd
+    1e11 - 2e10: +0.0114 Å3/at = +1.1 sd
+    2e10 - qgrad_ext: +0.0158 Å3/at = +1.5 sd
+    1e12u - 2e10: +0.0230 Å3/at = +2.1 sd
+rho [g/cc]: 2e10 7.4711 ± 0.0039/0.0030; 1e11 7.4662 ± 0.0028/0.0032; 1e12u 7.4613 ± 0.0036/0.0037; qgrad_ext 7.4778 ± 0.0036/0.0033
+    1e12u - 1e11: -0.0049 g/cc = -1.0 sd
+    1e11 - 2e10: -0.0049 g/cc = -1.1 sd
+    2e10 - qgrad_ext: -0.0067 g/cc = -1.5 sd
+    1e12u - 2e10: -0.0098 g/cc = -2.0 sd
+f_cuico [%]: 2e10 9.5503 ± 0.2133/0.2240; 1e11 8.4019 ± 0.1870/0.1828; 1e12u 7.5779 ± 0.1767/0.1812; qgrad_ext 11.1741 ± 0.1923/0.2375
+    1e12u - 1e11: -0.8240 % = -3.2 sd
+    1e11 - 2e10: -1.1484 % = -4.0 sd
+    2e10 - qgrad_ext: -1.6238 % = -5.0 sd
+    1e12u - 2e10: -1.9724 % = -6.8 sd
+f_zrfk [%]: 2e10 5.9157 ± 0.0581/0.1244; 1e11 5.5366 ± 0.1240/0.0933; 1e12u 5.1801 ± 0.1355/0.0867; qgrad_ext 6.6208 ± 0.0734/0.0747
+    1e12u - 1e11: -0.3566 % = -2.8 sd
+    1e11 - 2e10: -0.3791 % = -2.4 sd
+    2e10 - qgrad_ext: -0.7051 % = -4.9 sd
+    1e12u - 2e10: -0.7356 % = -4.9 sd
+CN []: 2e10 13.9815 ± 0.0015/0.0030; 1e11 13.9924 ± 0.0029/0.0034; 1e12u 14.0053 ± 0.0041/0.0035; qgrad_ext 13.9624 ± 0.0026/0.0027
+    1e12u - 1e11: +0.0128  = +2.6 sd
+    1e11 - 2e10: +0.0110  = +2.4 sd
+    2e10 - qgrad_ext: +0.0191  = +4.7 sd
+    1e12u - 2e10: +0.0238  = +5.1 sd
+## Tg por región (cota superior de sd entre vidrios)
+2e10 Tg(VN) 8 reg.: caja 653.4 K, sd región 119.9 K -> sd(caja) ≤ 42.4 K
+2e10 Tg(VN) 64 reg.: caja 653.4 K, sd región 313132.1 K -> sd(caja) ≤ 39141.5 K
+2e10 Tg(Ep) 8 reg.: caja 638.5 K, sd región 24.6 K -> sd(caja) ≤ 8.7 K
+2e10 Tg(Ep) 64 reg.: caja 638.5 K, sd región 56.9 K -> sd(caja) ≤ 7.1 K
+1e11 Tg(VN) 8 reg.: caja 680.9 K, sd región 78.7 K -> sd(caja) ≤ 27.8 K
+1e11 Tg(VN) 64 reg.: caja 680.9 K, sd región 1665.4 K -> sd(caja) ≤ 208.2 K
+1e11 Tg(Ep) 8 reg.: caja 667.8 K, sd región 16.8 K -> sd(caja) ≤ 6.0 K
+1e11 Tg(Ep) 64 reg.: caja 667.8 K, sd región 88.7 K -> sd(caja) ≤ 11.1 K
+1e12u Tg(VN) 8 reg.: caja 658.5 K, sd región 88.6 K -> sd(caja) ≤ 31.3 K
+1e12u Tg(VN) 64 reg.: caja 658.5 K, sd región 773.7 K -> sd(caja) ≤ 96.7 K
+1e12u Tg(Ep) 8 reg.: caja 690.7 K, sd región 15.8 K -> sd(caja) ≤ 5.6 K
+1e12u Tg(Ep) 64 reg.: caja 690.7 K, sd región 56.7 K -> sd(caja) ≤ 7.1 K

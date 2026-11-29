@@ -1,0 +1,111 @@
+2026-11-29 05:31:37 analisis_replicas.py | negishi_2e10, negishi_1e11, negishi_1e12, 1e11_s7111, 1e11_s7112, 1e12_s7121, 1e12_s7122, 2e10_s7101, 2e10_s7102
+  Voronoi 2e10_s7101: 1 s
+## Chequeo: Voronoi de Negishi recalculado = caché de octantes
+  2e10: f_cuico 0.095085 vs 0.095085  f_zrfk 0.058756 vs 0.058756  CN 13.986176 vs 13.986176  OK
+  1e11: f_cuico 0.083617 vs 0.083617  f_zrfk 0.055639 vs 0.055639  CN 13.993408 vs 13.993408  OK
+  1e12: f_cuico 0.075265 vs 0.075265  f_zrfk 0.052170 vs 0.052170  CN 14.006897 vs 14.006897  OK
+
+## Negishi: Tg según cómo se arme la curva (K). 'rampa 1 K' es la que se compara con las réplicas
+  2e10: oficial (Tg_1e12u.csv) V 646.1 / Ep 637.2 | rampa, cadencia original (17100 filas) V 646.1 / Ep 637.2 | rampa a 1 K (1710 bloques) V 646.1 / Ep 637.2
+  1e11: oficial (Tg_1e12u.csv) V 669.3 / Ep 663.0 | rampa, cadencia original (17500 filas) V 669.4 / Ep 663.0 | rampa a 1 K (1750 bloques) V 669.4 / Ep 663.0
+  1e12: oficial (Tg_1e12u.csv) V 698.0 / Ep 698.0 | rampa, cadencia original (2600 filas) V 697.8 / Ep 697.6 | rampa a 1 K (1700 bloques) V 697.8 / Ep 697.6
+## Negishi: final a 300 K, últimos 0,5 ns de la relajación vs 'final' de Tg_1e12u.csv (últimas 50 filas del thermo CSV)
+  2e10: Ep -4.83718 vs -4.83682 eV/át ; ρ 7.4712 vs 7.4705 g/cc
+  1e11: Ep -4.83415 vs -4.83415 eV/át ; ρ 7.4671 vs 7.4671 g/cc
+  1e12: Ep -4.83018 vs -4.83018 eV/át ; ρ 7.4615 vs 7.4615 g/cc
+
+## Valores por vidrio (Negishi primero). T y P finales para control:
+  negishi_2e10   T  300.0 K  P     0.2 bar  Ep -4.83718  V/N 17.5382  ρ 7.4712  Tg V/Ep 646.1/637.2  Cu-ico 9.509 %  ZrFK 5.876 %  CN 13.9862
+  negishi_1e11   T  300.0 K  P     0.3 bar  Ep -4.83415  V/N 17.5480  ρ 7.4671  Tg V/Ep 669.4/663.0  Cu-ico 8.362 %  ZrFK 5.564 %  CN 13.9934
+  negishi_1e12   T  300.0 K  P     0.1 bar  Ep -4.83018  V/N 17.5610  ρ 7.4615  Tg V/Ep 697.8/697.6  Cu-ico 7.527 %  ZrFK 5.217 %  CN 14.0069
+  1e11_s7111     T  300.0 K  P    -0.8 bar  Ep -4.83441  V/N 17.5470  ρ 7.4675  Tg V/Ep 670.1/666.1  Cu-ico 8.538 %  ZrFK 5.506 %  CN 13.9886
+  1e11_s7112     T  300.0 K  P     4.1 bar  Ep -4.83442  V/N 17.5496  ρ 7.4664  Tg V/Ep 672.9/664.1  Cu-ico 8.599 %  ZrFK 5.859 %  CN 13.9975
+  1e12_s7121     T  300.0 K  P     0.9 bar  Ep -4.83008  V/N 17.5634  ρ 7.4605  Tg V/Ep 700.7/699.8  Cu-ico 7.234 %  ZrFK 5.085 %  CN 14.0051
+  1e12_s7122     T  300.0 K  P     0.6 bar  Ep -4.83048  V/N 17.5612  ρ 7.4614  Tg V/Ep 702.1/704.2  Cu-ico 7.767 %  ZrFK 5.342 %  CN 14.0104
+  2e10_s7101     T  300.0 K  P    -1.5 bar  Ep -4.83669  V/N 17.5386  ρ 7.4711  Tg V/Ep 648.6/642.4  Cu-ico 9.637 %  ZrFK 5.876 %  CN 13.9842
+  2e10_s7102     T  299.9 K  P     3.7 bar  Ep -4.83693  V/N 17.5386  ρ 7.4710  Tg V/Ep 647.6/640.8  Cu-ico 9.553 %  ZrFK 5.818 %  CN 13.9818
+  control: V/N del log (caja) vs Voronoi (suma = caja, foto final): negishi_2e10 17.5382/17.5376; negishi_1e11 17.5480/17.5484; negishi_1e12 17.5610/17.5579; 1e11_s7111 17.5470/17.5435; 1e11_s7112 17.5496/17.5504; 1e12_s7121 17.5634/17.5627; 1e12_s7122 17.5612/17.5617; 2e10_s7101 17.5386/17.5325; 2e10_s7102 17.5386/17.5419
+
+## Dispersión entre vidrios de la misma tasa: observada (sd, ddof=1) vs predicha por octantes
+Ep [meV/át]
+   2e10: n=3  -4837.18  -4836.69  -4836.93  | media -4836.93  sd obs 0.247  sd pred 0.269  -> obs/pred 0.92
+   1e11: n=3  -4834.15  -4834.41  -4834.42  | media -4834.33  sd obs 0.151  sd pred 0.312  -> obs/pred 0.49
+   1e12: n=3  -4830.18  -4830.08  -4830.48  | media -4830.25  sd obs 0.210  sd pred 0.360  -> obs/pred 0.58
+   combinada: sd 0.207 con 6 g.l. (IC 95 % de la sd: 0.133-0.455)  | predicha media 0.313  -> obs/pred 0.66
+V/N [Å3/át]
+   2e10: n=3  17.5382  17.5386  17.5386  | media 17.5385  sd obs 0.00021  sd pred 0.00714  -> obs/pred 0.03
+   1e11: n=3  17.5480  17.5470  17.5496  | media 17.5482  sd obs 0.00132  sd pred 0.00762  -> obs/pred 0.17
+   1e12: n=3  17.5610  17.5634  17.5612  | media 17.5619  sd obs 0.00132  sd pred 0.00862  -> obs/pred 0.15
+   combinada: sd 0.00109 con 6 g.l. (IC 95 % de la sd: 0.00070-0.00240)  | predicha media 0.00779  -> obs/pred 0.14
+ρ [g/cc]
+   2e10: n=3  7.4712  7.4711  7.4710  | media 7.4711  sd obs 0.00010  sd pred 0.00304  -> obs/pred 0.03
+   1e11: n=3  7.4671  7.4675  7.4664  | media 7.4670  sd obs 0.00058  sd pred 0.00324  -> obs/pred 0.18
+   1e12: n=3  7.4615  7.4605  7.4614  | media 7.4611  sd obs 0.00054  sd pred 0.00367  -> obs/pred 0.15
+   combinada: sd 0.00046 con 6 g.l. (IC 95 % de la sd: 0.00030-0.00102)  | predicha media 0.00332  -> obs/pred 0.14
+Tg(V) [K]
+   2e10: n=3  646.1  648.6  647.6  | media 647.5  sd obs 1.27  sd pred nan
+   1e11: n=3  669.4  670.1  672.9  | media 670.8  sd obs 1.83  sd pred nan
+   1e12: n=3  697.8  700.7  702.1  | media 700.2  sd obs 2.18  sd pred nan
+   combinada: sd 1.80 con 6 g.l. (IC 95 % de la sd: 1.16-3.97)  | predicha media nan
+Tg(Ep) [K]
+   2e10: n=3  637.2  642.4  640.8  | media 640.1  sd obs 2.63  sd pred 8.69  -> obs/pred 0.30
+   1e11: n=3  663.0  666.1  664.1  | media 664.4  sd obs 1.55  sd pred 11.08  -> obs/pred 0.14
+   1e12: n=3  697.6  699.8  704.2  | media 700.6  sd obs 3.36  sd pred 7.08  -> obs/pred 0.47
+   combinada: sd 2.62 con 6 g.l. (IC 95 % de la sd: 1.69-5.77)  | predicha media 8.95  -> obs/pred 0.29
+Tg media [K]
+   2e10: n=3  641.7  645.5  644.2  | media 643.8  sd obs 1.95  sd pred nan
+   1e11: n=3  666.2  668.1  668.5  | media 667.6  sd obs 1.22  sd pred nan
+   1e12: n=3  697.7  700.3  703.1  | media 700.4  sd obs 2.72  sd pred nan
+   combinada: sd 2.05 con 6 g.l. (IC 95 % de la sd: 1.32-4.52)  | predicha media nan
+Cu-ico [%]
+   2e10: n=3  9.509  9.637  9.553  | media 9.566  sd obs 0.0652  sd pred 0.2464  -> obs/pred 0.26
+   1e11: n=3  8.362  8.538  8.599  | media 8.500  sd obs 0.1235  sd pred 0.2095  -> obs/pred 0.59
+   1e12: n=3  7.527  7.234  7.767  | media 7.509  sd obs 0.2670  sd pred 0.1927  -> obs/pred 1.39
+   combinada: sd 0.1740 con 6 g.l. (IC 95 % de la sd: 0.1121-0.3831)  | predicha media 0.2162  -> obs/pred 0.80
+Zr FK [%]
+   2e10: n=3  5.876  5.876  5.818  | media 5.856  sd obs 0.0334  sd pred 0.1713  -> obs/pred 0.19
+   1e11: n=3  5.564  5.506  5.859  | media 5.643  sd obs 0.1895  sd pred 0.1373  -> obs/pred 1.38
+   1e12: n=3  5.217  5.085  5.342  | media 5.215  sd obs 0.1285  sd pred 0.1396  -> obs/pred 0.92
+   combinada: sd 0.1336 con 6 g.l. (IC 95 % de la sd: 0.0861-0.2942)  | predicha media 0.1494  -> obs/pred 0.89
+CN []
+   2e10: n=3  13.9862  13.9842  13.9818  | media 13.9841  sd obs 0.00217  sd pred 0.00423  -> obs/pred 0.51
+   1e11: n=3  13.9934  13.9886  13.9975  | media 13.9932  sd obs 0.00441  sd pred 0.00412  -> obs/pred 1.07
+   1e12: n=3  14.0069  14.0051  14.0104  | media 14.0075  sd obs 0.00273  sd pred 0.00436  -> obs/pred 0.63
+   combinada: sd 0.00325 con 6 g.l. (IC 95 % de la sd: 0.00209-0.00715)  | predicha media 0.00423  -> obs/pred 0.77
+
+## Diferencias entre tasas (media de todos los vidrios). z_pred: con sd predicha; z_obs: con la sd combinada observada
+  Ep [meV/át]: 1e12-1e11 +4.08 (z_pred +14.8, z_obs +24.2) ; 1e11-2e10 +2.60 (z_pred +11.0, z_obs +15.4) ; 1e12-2e10 +6.68 (z_pred +25.8, z_obs +39.6)
+  V/N [Å3/át]: 1e12-1e11 +0.0137 (z_pred +2.1, z_obs +15.4) ; 1e11-2e10 +0.0097 (z_pred +1.6, z_obs +11.0) ; 1e12-2e10 +0.0234 (z_pred +3.6, z_obs +26.4)
+  ρ [g/cc]: 1e12-1e11 -0.0059 (z_pred -2.1, z_obs -15.5) ; 1e11-2e10 -0.0041 (z_pred -1.6, z_obs -10.9) ; 1e12-2e10 -0.0100 (z_pred -3.6, z_obs -26.4)
+  Tg(V) [K]: 1e12-1e11 +29.4 (z_obs +20.0) ; 1e11-2e10 +23.4 (z_obs +15.9) ; 1e12-2e10 +52.8 (z_obs +35.9)
+  Tg(Ep) [K]: 1e12-1e11 +36.2 (z_pred +4.8, z_obs +16.9) ; 1e11-2e10 +24.3 (z_pred +3.0, z_obs +11.3) ; 1e12-2e10 +60.4 (z_pred +9.3, z_obs +28.2)
+  Tg media [K]: 1e12-1e11 +32.8 (z_obs +19.5) ; 1e11-2e10 +23.8 (z_obs +14.2) ; 1e12-2e10 +56.6 (z_obs +33.7)
+  Cu-ico [%]: 1e12-1e11 -0.990 (z_pred -6.0, z_obs -7.0) ; 1e11-2e10 -1.066 (z_pred -5.7, z_obs -7.5) ; 1e12-2e10 -2.057 (z_pred -11.4, z_obs -14.5)
+  Zr FK [%]: 1e12-1e11 -0.428 (z_pred -3.8, z_obs -3.9) ; 1e11-2e10 -0.213 (z_pred -1.7, z_obs -2.0) ; 1e12-2e10 -0.641 (z_pred -5.0, z_obs -5.9)
+  CN []: 1e12-1e11 +0.0143 (z_pred +4.1, z_obs +5.4) ; 1e11-2e10 +0.0091 (z_pred +2.7, z_obs +3.4) ; 1e12-2e10 +0.0234 (z_pred +6.7, z_obs +8.8)
+
+## Solo sol67 (sin el vidrio de Negishi): diferencias entre tasas
+  Ep [meV/át]: 1e12-1e11 +4.13 (z_pred +12.3) [n=2,2] ; 1e11-2e10 +2.39 (z_pred +8.2) [n=2,2] ; 1e12-2e10 +6.53 (z_pred +20.5) [n=2,2]
+  V/N [Å3/át]: 1e12-1e11 +0.0140 (z_pred +1.7) [n=2,2] ; 1e11-2e10 +0.0097 (z_pred +1.3) [n=2,2] ; 1e12-2e10 +0.0237 (z_pred +3.0) [n=2,2]
+  ρ [g/cc]: 1e12-1e11 -0.0060 (z_pred -1.7) [n=2,2] ; 1e11-2e10 -0.0041 (z_pred -1.3) [n=2,2] ; 1e12-2e10 -0.0101 (z_pred -3.0) [n=2,2]
+  Tg(V) [K]: 1e12-1e11 +29.9 [n=2,2] ; 1e11-2e10 +23.4 [n=2,2] ; 1e12-2e10 +53.3 [n=2,2]
+  Tg(Ep) [K]: 1e12-1e11 +36.9 (z_pred +4.0) [n=2,2] ; 1e11-2e10 +23.5 (z_pred +2.4) [n=2,2] ; 1e12-2e10 +60.4 (z_pred +7.6) [n=2,2]
+  Tg media [K]: 1e12-1e11 +33.4 [n=2,2] ; 1e11-2e10 +23.4 [n=2,2] ; 1e12-2e10 +56.9 [n=2,2]
+  Cu-ico [%]: 1e12-1e11 -1.068 (z_pred -5.3) [n=2,2] ; 1e11-2e10 -1.026 (z_pred -4.5) [n=2,2] ; 1e12-2e10 -2.094 (z_pred -9.5) [n=2,2]
+  Zr FK [%]: 1e12-1e11 -0.469 (z_pred -3.4) [n=2,2] ; 1e11-2e10 -0.164 (z_pred -1.1) [n=2,2] ; 1e12-2e10 -0.633 (z_pred -4.1) [n=2,2]
+  CN []: 1e12-1e11 +0.0147 (z_pred +3.5) [n=2,2] ; 1e11-2e10 +0.0100 (z_pred +2.4) [n=2,2] ; 1e12-2e10 +0.0247 (z_pred +5.8) [n=2,2]
+
+## Efecto de plataforma: réplica - Negishi de su tasa, en unidades de sqrt(2)·sd predicha
+   (sin efecto: z ~ N(0,1) y signos al azar; las réplicas de una misma tasa comparten el vidrio de Negishi, así que no son independientes)
+  Ep: 1e11_s7111 -0.26 (-0.6)  1e11_s7112 -0.27 (-0.6)  1e12_s7121 +0.10 (+0.2)  1e12_s7122 -0.30 (-0.6)  2e10_s7101 +0.49 (+1.3)  2e10_s7102 +0.26 (+0.7)  | z medio +0.07, 3+/3-
+  V/N: 1e11_s7111 -0.0009 (-0.1)  1e11_s7112 +0.0017 (+0.2)  1e12_s7121 +0.0024 (+0.2)  1e12_s7122 +0.0002 (+0.0)  2e10_s7101 +0.0004 (+0.0)  2e10_s7102 +0.0004 (+0.0)  | z medio +0.06, 5+/1-
+  ρ: 1e11_s7111 +0.0004 (+0.1)  1e11_s7112 -0.0007 (-0.2)  1e12_s7121 -0.0010 (-0.2)  1e12_s7122 -0.0001 (-0.0)  2e10_s7101 -0.0001 (-0.0)  2e10_s7102 -0.0002 (-0.0)  | z medio -0.06, 1+/5-
+  Tg(V): 1e11_s7111 +0.7  1e11_s7112 +3.5  1e12_s7121 +2.9  1e12_s7122 +4.3  2e10_s7101 +2.5  2e10_s7102 +1.5  | 6+/0-
+  Tg(Ep): 1e11_s7111 +3.1 (+0.2)  1e11_s7112 +1.1 (+0.1)  1e12_s7121 +2.2 (+0.2)  1e12_s7122 +6.6 (+0.7)  2e10_s7101 +5.1 (+0.4)  2e10_s7102 +3.6 (+0.3)  | z medio +0.31, 6+/0-
+  Tg media: 1e11_s7111 +1.9  1e11_s7112 +2.3  1e12_s7121 +2.6  1e12_s7122 +5.4  2e10_s7101 +3.8  2e10_s7102 +2.6  | 6+/0-
+  Cu-ico: 1e11_s7111 +0.177 (+0.6)  1e11_s7112 +0.238 (+0.8)  1e12_s7121 -0.292 (-1.1)  1e12_s7122 +0.241 (+0.9)  2e10_s7101 +0.128 (+0.4)  2e10_s7102 +0.045 (+0.1)  | z medio +0.28, 5+/1-
+  Zr FK: 1e11_s7111 -0.058 (-0.3)  1e11_s7112 +0.296 (+1.5)  1e12_s7121 -0.132 (-0.7)  1e12_s7122 +0.125 (+0.6)  2e10_s7101 +0.000 (+0.0)  2e10_s7102 -0.058 (-0.2)  | z medio +0.16, 2+/3-
+  CN: 1e11_s7111 -0.0048 (-0.8)  1e11_s7112 +0.0041 (+0.7)  1e12_s7121 -0.0018 (-0.3)  1e12_s7122 +0.0035 (+0.6)  2e10_s7101 -0.0020 (-0.3)  2e10_s7102 -0.0043 (-0.7)  | z medio -0.15, 2+/4-
+
+figuras en /scratch/negishi/aaabt/bmg_cuzrag/replicas/analisis/figs | banda = vidrio de Negishi ± sd predicha por octantes (para Tg, cota de Tg(Ep)); lleno = Negishi, hueco = réplicas de sol67
+2026-11-29 05:31:43 listo

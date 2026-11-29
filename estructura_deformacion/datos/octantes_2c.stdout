@@ -1,0 +1,111 @@
+2026-11-18 09:17:16 octantes_2c
+2e10: fotos T = 298.9 / 299.8 K, Ep caja -4.83729 / -4.83724 eV/at, f_cuico 0.0951 / 0.0959
+1e11: fotos T = 300.5 / 300.0 K, Ep caja -4.83433 / -4.83404 eV/at, f_cuico 0.0836 / 0.0844
+1e12u: fotos T = 300.7 / 301.2 K, Ep caja -4.83024 / -4.83008 eV/at, f_cuico 0.0753 / 0.0763
+qgrad_ext: fotos T = 301.8 / 301.0 K, Ep caja -4.84089 / -4.84090 eV/at, f_cuico 0.1113 / 0.1121
+  2e10 tramo 1: 11 cuadros, T último 1789 K
+  2e10 tramo 2: 22 cuadros, T último 1706 K
+  2e10 tramo 3: 32 cuadros, T último 1599 K
+  2e10 tramo 4: 42 cuadros, T último 1508 K
+  2e10 tramo 5: 52 cuadros, T último 1396 K
+  2e10 tramo 6: 62 cuadros, T último 1307 K
+  2e10 tramo 7: 72 cuadros, T último 1198 K
+  2e10 tramo 8: 82 cuadros, T último 1100 K
+  2e10 tramo 9: 92 cuadros, T último 1000 K
+  2e10 tramo 10: 102 cuadros, T último 904 K
+  2e10 tramo 11: 112 cuadros, T último 799 K
+  2e10 tramo 12: 122 cuadros, T último 705 K
+  2e10 tramo 13: 132 cuadros, T último 597 K
+  2e10 tramo 14: 142 cuadros, T último 498 K
+  2e10 tramo 15: 152 cuadros, T último 401 K
+  2e10 tramo 16: 162 cuadros, T último 301 K
+2e10 Tg(VN) caja 653.4 K; 8 regiones: media 629.8, sd 119.9 -> sd(caja) ≤ 42.4 K
+2e10 Tg(VN) caja 653.4 K; 64 regiones: media 46149.9, sd 313132.1 -> sd(caja) ≤ 39141.5 K
+2e10 Tg(Ep) caja 638.5 K; 8 regiones: media 637.7, sd 24.6 -> sd(caja) ≤ 8.7 K
+2e10 Tg(Ep) caja 638.5 K; 64 regiones: media 632.5, sd 56.9 -> sd(caja) ≤ 7.1 K
+  1e11 tramo 1: 16 cuadros, T último 1796 K
+  1e11 tramo 2: 26 cuadros, T último 1700 K
+  1e11 tramo 3: 36 cuadros, T último 1601 K
+  1e11 tramo 4: 46 cuadros, T último 1503 K
+  1e11 tramo 5: 56 cuadros, T último 1403 K
+  1e11 tramo 6: 66 cuadros, T último 1301 K
+  1e11 tramo 7: 76 cuadros, T último 1194 K
+  1e11 tramo 8: 86 cuadros, T último 1105 K
+  1e11 tramo 9: 96 cuadros, T último 1000 K
+  1e11 tramo 10: 106 cuadros, T último 901 K
+  1e11 tramo 11: 116 cuadros, T último 793 K
+  1e11 tramo 12: 126 cuadros, T último 698 K
+  1e11 tramo 13: 136 cuadros, T último 599 K
+  1e11 tramo 14: 146 cuadros, T último 498 K
+  1e11 tramo 15: 156 cuadros, T último 402 K
+  1e11 tramo 16: 166 cuadros, T último 300 K
+1e11 Tg(VN) caja 680.9 K; 8 regiones: media 668.2, sd 78.7 -> sd(caja) ≤ 27.8 K
+1e11 Tg(VN) caja 680.9 K; 64 regiones: media 621.9, sd 1665.4 -> sd(caja) ≤ 208.2 K
+1e11 Tg(Ep) caja 667.8 K; 8 regiones: media 667.0, sd 16.8 -> sd(caja) ≤ 6.0 K
+1e11 Tg(Ep) caja 667.8 K; 64 regiones: media 654.7, sd 88.7 -> sd(caja) ≤ 11.1 K
+  1e12u tramo 1: 11 cuadros, T último 1811 K
+  1e12u tramo 2: 21 cuadros, T último 1702 K
+  1e12u tramo 3: 31 cuadros, T último 1597 K
+  1e12u tramo 4: 41 cuadros, T último 1502 K
+  1e12u tramo 5: 51 cuadros, T último 1395 K
+  1e12u tramo 6: 61 cuadros, T último 1295 K
+  1e12u tramo 7: 71 cuadros, T último 1198 K
+  1e12u tramo 8: 81 cuadros, T último 1097 K
+  1e12u tramo 9: 91 cuadros, T último 997 K
+  1e12u tramo 10: 101 cuadros, T último 900 K
+  1e12u tramo 11: 111 cuadros, T último 800 K
+  1e12u tramo 12: 121 cuadros, T último 696 K
+  1e12u tramo 13: 131 cuadros, T último 603 K
+  1e12u tramo 14: 141 cuadros, T último 500 K
+  1e12u tramo 15: 151 cuadros, T último 399 K
+  1e12u tramo 16: 161 cuadros, T último 301 K
+1e12u Tg(VN) caja 658.5 K; 8 regiones: media 641.8, sd 88.6 -> sd(caja) ≤ 31.3 K
+1e12u Tg(VN) caja 658.5 K; 64 regiones: media 650.5, sd 773.7 -> sd(caja) ≤ 96.7 K
+1e12u Tg(Ep) caja 690.7 K; 8 regiones: media 690.0, sd 15.8 -> sd(caja) ≤ 5.6 K
+1e12u Tg(Ep) caja 690.7 K; 64 regiones: media 684.5, sd 56.7 -> sd(caja) ≤ 7.1 K
+# Chequeo por octantes (2c sin jobs). sd(caja) = dispersión esperada entre vidrios independientes de la misma tasa (estructural, sin ruido térmico, corregida por composición local)
+## 300 K: sd(caja) con 8 / 64 regiones, y diferencias entre vidrios en unidades de sd de la diferencia (sqrt(2)·sd(caja), con 64 regiones)
+Ep [meV/at]: 2e10 -4837.2633 ± 0.2943/0.2688; 1e11 -4834.1838 ± 0.2905/0.3116; 1e12u -4830.1628 ± 0.3478/0.3600; qgrad_ext -4840.8911 ± 0.3071/0.2765
+    1e12u - 1e11: +4.0210 meV/at = +8.4 sd
+    1e11 - 2e10: +3.0795 meV/at = +7.5 sd
+    2e10 - qgrad_ext: +3.6277 meV/at = +9.4 sd
+    1e12u - 2e10: +7.1005 meV/at = +15.8 sd
+VN [Å3/at]: 2e10 17.5386 ± 0.0092/0.0071; 1e11 17.5500 ± 0.0065/0.0076; 1e12u 17.5615 ± 0.0085/0.0086; qgrad_ext 17.5228 ± 0.0085/0.0077
+    1e12u - 1e11: +0.0115 Å3/at = +1.0 sd
+    1e11 - 2e10: +0.0114 Å3/at = +1.1 sd
+    2e10 - qgrad_ext: +0.0158 Å3/at = +1.5 sd
+    1e12u - 2e10: +0.0230 Å3/at = +2.1 sd
+rho [g/cc]: 2e10 7.4711 ± 0.0039/0.0030; 1e11 7.4662 ± 0.0028/0.0032; 1e12u 7.4613 ± 0.0036/0.0037; qgrad_ext 7.4778 ± 0.0036/0.0033
+    1e12u - 1e11: -0.0049 g/cc = -1.0 sd
+    1e11 - 2e10: -0.0049 g/cc = -1.1 sd
+    2e10 - qgrad_ext: -0.0067 g/cc = -1.5 sd
+    1e12u - 2e10: -0.0098 g/cc = -2.0 sd
+f_cuico [%]: 2e10 9.5503 ± 0.2133/0.2240; 1e11 8.4019 ± 0.1870/0.1828; 1e12u 7.5779 ± 0.1767/0.1812; qgrad_ext 11.1741 ± 0.1923/0.2375
+    1e12u - 1e11: -0.8240 % = -3.2 sd
+    1e11 - 2e10: -1.1484 % = -4.0 sd
+    2e10 - qgrad_ext: -1.6238 % = -5.0 sd
+    1e12u - 2e10: -1.9724 % = -6.8 sd
+f_zrfk [%]: 2e10 5.9157 ± 0.0581/0.1244; 1e11 5.5366 ± 0.1240/0.0933; 1e12u 5.1801 ± 0.1355/0.0867; qgrad_ext 6.6208 ± 0.0734/0.0747
+    1e12u - 1e11: -0.3566 % = -2.8 sd
+    1e11 - 2e10: -0.3791 % = -2.4 sd
+    2e10 - qgrad_ext: -0.7051 % = -4.9 sd
+    1e12u - 2e10: -0.7356 % = -4.9 sd
+CN []: 2e10 13.9815 ± 0.0015/0.0030; 1e11 13.9924 ± 0.0029/0.0034; 1e12u 14.0053 ± 0.0041/0.0035; qgrad_ext 13.9624 ± 0.0026/0.0027
+    1e12u - 1e11: +0.0128  = +2.6 sd
+    1e11 - 2e10: +0.0110  = +2.4 sd
+    2e10 - qgrad_ext: +0.0191  = +4.7 sd
+    1e12u - 2e10: +0.0238  = +5.1 sd
+## Tg por región (cota superior de sd entre vidrios)
+2e10 Tg(VN) 8 reg.: caja 653.4 K, sd región 119.9 K -> sd(caja) ≤ 42.4 K
+2e10 Tg(VN) 64 reg.: caja 653.4 K, sd región 313132.1 K -> sd(caja) ≤ 39141.5 K
+2e10 Tg(Ep) 8 reg.: caja 638.5 K, sd región 24.6 K -> sd(caja) ≤ 8.7 K
+2e10 Tg(Ep) 64 reg.: caja 638.5 K, sd región 56.9 K -> sd(caja) ≤ 7.1 K
+1e11 Tg(VN) 8 reg.: caja 680.9 K, sd región 78.7 K -> sd(caja) ≤ 27.8 K
+1e11 Tg(VN) 64 reg.: caja 680.9 K, sd región 1665.4 K -> sd(caja) ≤ 208.2 K
+1e11 Tg(Ep) 8 reg.: caja 667.8 K, sd región 16.8 K -> sd(caja) ≤ 6.0 K
+1e11 Tg(Ep) 64 reg.: caja 667.8 K, sd región 88.7 K -> sd(caja) ≤ 11.1 K
+1e12u Tg(VN) 8 reg.: caja 658.5 K, sd región 88.6 K -> sd(caja) ≤ 31.3 K
+1e12u Tg(VN) 64 reg.: caja 658.5 K, sd región 773.7 K -> sd(caja) ≤ 96.7 K
+1e12u Tg(Ep) 8 reg.: caja 690.7 K, sd región 15.8 K -> sd(caja) ≤ 5.6 K
+1e12u Tg(Ep) 64 reg.: caja 690.7 K, sd región 56.7 K -> sd(caja) ≤ 7.1 K
+2026-11-18 09:36:32 listo

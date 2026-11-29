@@ -27,7 +27,7 @@ Escrito el 17/11/2026. Es un análisis en curso: nada pasa a la bitácora hasta 
 
 ## 2. Estadística: robustecer las conclusiones (prioridad 1)
 
-### 2a. Con lo que ya existe (sin jobs)
+### 2a. Con lo que ya existe (sin jobs) — HECHA 18/11/2026: resultados en README.md ("Etapa 2a"), scripts/estadistica_2a.py
 - **Usar todas las realizaciones disponibles:** x, y, z a 300 K (×3 tasas de deformación) y 450/540 K. Hoy la evolución con ε se hizo solo con x a 1e9.
 - **Intervalos de confianza por bootstrap espacial en bloques:** dividir la caja en 4³ = 64 bloques de ~26 Å (más que la longitud de correlación de las STZ, ~10–20 Å), remuestrear bloques y recalcular cada cociente. Así se obtiene un IC 95 % honesto dentro de cada realización.
 - **Prueba de permutación** para cada cociente: repartir las etiquetas al azar dentro de la especie, como en `clusters_4tasas.py`. Da el p-valor contra "sin efecto".
@@ -35,14 +35,15 @@ Escrito el 17/11/2026. Es un análisis en curso: nada pasa a la bitácora hasta 
 - **Predicción con validación espacial:** el AUC de `nucleacion.py` ya entrena en una mitad y prueba en la otra. Extenderlo a una validación cruzada por bloques y a otras realizaciones (entrenar en x, probar en y).
 - **Entregable:** `datos/estadistica_*.csv` y figuras con barras = IC 95 %. Se responde en qué rango de ε el efecto de los icosaedros es significativo y si difiere entre vidrios.
 
-### 2b. Ensamble isoconfiguracional (jobs; el más informativo)
+### 2b. Ensamble isoconfiguracional (jobs; el más informativo) — HECHA 18/11/2026 (resultados en README.md, "Etapa 2b")
+- Hecho: `mechanical/matrix/isoconf/` (in.tension_isoconf, isoconf.sbatch, array 4 vidrios × 11). Parte del `ref.restart` de la tracción x/1e9 (= cuadro 0 exacto); seed 0 = control con las velocidades originales, seeds 1–10 = velocity create. Hasta ε = 0,12, dumps cada 0,0025. Prueba (array 46192458, 1e12u s0/s1): el control reproduce la original hasta ε ≈ 0,01–0,02 y diverge después; s1 da E y σmax iguales. Resto: array 46192881 (42 tareas). Análisis: `scripts/isoconf_analisis.py`.
 - La misma estructura inicial, N = 10–20 tracciones con **velocidades iniciales distintas** (Widmer-Cooper y Harrowell). Para cada átomo se define la **propensión** = fracción de réplicas en que es activo antes del pico.
 - Separa lo que decide la estructura de lo que es azar térmico. Una correlación entre estructura y propensión es mucho más limpia que contra una sola trayectoria.
 - **Diseño:** 4 vidrios × 10 semillas, tracción en x a 300 K y 1e9 solo hasta ε = 0.12 (cubre la nucleación y la primera coalescencia). Dumps cada Δε = 0.0025 hasta 0.12.
 - **Costo:** ~170 000 pasos por réplica ≈ 10–12 min → 40 jobs ≈ 8 h-nodo (`standby`). Se puede empezar por 2e10 y 1e12 (20 jobs).
 - **Análisis:** mapa de propensión; propensión contra descriptores (ico, FK, volumen, CN, q6, entorno a 6 Å), con R² o AUC; ¿la propensión de los icosaedros cambia con la tasa de enfriamiento?
 
-### 2c. Vidrios independientes (jobs; caro; decidir después de 2a/2b)
+### 2c. Vidrios independientes (jobs; caro; decidir después de 2a/2b) — CHEQUEO SIN JOBS HECHO 18/11/2026 (README, "Etapa 2c"): solo haría falta para la densidad; NO en Negishi (cluster institucional si se hace)
 - Para afirmar que algo cambia con la tasa de enfriamiento hacen falta ≥ 3 vidrios por tasa, enfriados desde configuraciones de líquido distintas (nueva semilla a 2000 K, con el mismo protocolo).
 - **Costo por vidrio:** 1e12 ≈ 11 h (rampa + relajación de 10 ns); 1e11 ≈ 25 h; 2e10 ≈ 90 h. Razonable: +2 vidrios de 1e12 y +2 de 1e11 (~70 h-nodo); 2e10 solo si hace falta.
 - Sirve también al resto de la tesis (barras de error entre muestras en Tg, estructura, κ).
@@ -96,6 +97,16 @@ Los mapas 2D quedan solo como apoyo; los cocientes y las curvas contra ε llevan
 | E | 2c vidrios independientes | sí | ~70 h-nodo | solo si C deja dudas sobre el efecto de la tasa |
 
 Hace falta que corra la tracción de la 1e12u (1e9, x) para tener los 4 vidrios en A.
+
+## 5b. Idea anotada (21/11/2026): ¿la perfección de los poliedros cambia la resistencia?
+
+**En espera:** este análisis fino se hace recién cuando estén las réplicas independientes (`bmg_cuzrag/replicas/`, sol67). No se lanza nada antes.
+
+- **Motivación:** en BOO, enfriar más lento no solo da más Cu ⟨0,0,12,0⟩, también los hace más perfectos (q6 medio 0,570 → 0,578, fracción que pasa el corte BOO 19 → 26 % entre 1e12u y qgrad_ext; `structural_analysis/boo/mapas_tasas/`). En los Zr Z16 crece el número pero no la calidad.
+- **Idea:** recocer vidrios debajo de Tg para mejorar la perfección y después deformarlos.
+- **Problema:** el recocido también cambia el número de poliedros, la energía y la densidad. Para aislar la calidad: emparejar vidrios (p. ej. 1e12 recocida hasta tener el mismo nº de Cu-ico Voronoi que 2e10 sin recocer, pero distinta calidad) y cruzar con Eₚ.
+- **Primer paso sin jobs:** con la propensión de la 2b, ver si entre los Cu ⟨0,0,12,0⟩ los de q6 alto se activan menos que los de q6 bajo (calidad dentro de un mismo vidrio).
+- **Cuidados:** recocer a ~0,8–0,9 Tg (Ryltsev ve un grano de Laves a 700–900 K) y pasar el detector de Laves después; varios ns de 65 536 átomos son horas → fuera de Negishi.
 
 ## 6. Criterios para considerar "maduro" el análisis (y recién ahí, la bitácora)
 

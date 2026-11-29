@@ -1,0 +1,13 @@
+# Validación del LAMMPS de sol67 contra Negishi (lammps/20220623): energía del vidrio 1e12u de 300 K leído como data.
+# Debe dar EXACTAMENTE (a ~1e-8 relativo) lo de README.md: mismo potencial, misma configuración -> misma energía y presión.
+units           metal
+atom_style      atomic
+boundary        p p p
+read_data       data.glass300K_N65536_1e12
+pair_style      eam/alloy
+pair_coeff      * * ../comun/ZrCuAg.lammps.eam Zr Cu Ag
+neighbor        2.0 bin
+thermo_style    custom step temp press pe vol density lx
+thermo_modify   format float %.12g
+run 0
+print "### VALIDACION pe = $(pe:%.6f) eV ; press = $(press:%.4f) bar ; density = $(density:%.6f) g/cc"

@@ -1,0 +1,35 @@
+# Replica 1e12_s7121 (tasa 1e12 K/s, semilla 7121) -- etapa q10: 1100 -> 1000 K (tramo 9/16)
+# Generado por replicas/generar.py. Protocolo de Negishi (NPT iso, Tdamp 0.1, Pdamp 10.0, dt 1 fs). Ver replicas/README.md.
+variable        reseed index 0
+read_restart    restart.q09
+pair_style      eam/alloy
+pair_coeff      * * ../comun/ZrCuAg.lammps.eam Zr Cu Ag
+neighbor        2.0 bin
+neigh_modify    delay 0 every 1 check yes
+timestep        0.001
+thermo          1000
+thermo_style    custom step temp press vol density pe etotal
+variable        Tinst equal temp
+variable        Pinst equal press
+variable        PEat  equal pe/atoms
+variable        Lbox  equal lx
+variable        Rho   equal density
+fix             halt_T all halt 1000 v_Tinst > 8000.0 error hard
+fix             halt_P all halt 1000 v_Pinst > 1.0e5 error hard    # |P| > ~10 GPa
+# Recuperacion tras una explosion (README.md): si se pasa -var reseed N (N > 0), velocidades nuevas a T0 + 0,5 ns NPT a T0 antes de la etapa.
+if "${reseed} > 0" then &
+   "velocity all create 1100.0 ${reseed} dist gaussian mom yes rot yes loop geom" &
+   "fix hold all npt temp 1100.0 1100.0 0.1 iso 0.0 0.0 10.0" &
+   "run 500000" &
+   "unfix hold"
+fix             log2 all ave/time 10 100 1000 v_Tinst v_PEat v_Lbox v_Rho v_Pinst &
+                file log.dat.q10 title2 "# T(K)  Ep(eV/at)  Lx(A)  rho(g/cc)  P(bar)"
+dump            traj all custom 10000 dump.q10 id type x y z
+dump_modify     traj sort id first yes format float %.8g
+print           "### 1e12_s7121 etapa q10: 1100 -> 1000 K (tramo 9/16)"
+fix             q all npt temp 1100.0 1000.0 0.1 iso 0.0 0.0 10.0
+run             100000
+unfix           q
+undump          traj
+print           "### 1e12_s7121 etapa q10 terminada: T=${Tinst} K  P=${Pinst} bar  Ep=${PEat} eV  Lx=${Lbox} A  rho=${Rho} g/cc"
+write_restart   restart.q10

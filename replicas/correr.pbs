@@ -1,0 +1,31 @@
+#!/bin/bash
+# Corre las etapas de UNA réplica en sol67 (PBS). No se lanza a mano: usar lanzar.sh (pone el nombre, la clase de nodo y la carpeta).
+# Idempotente: saltea toda etapa que ya tenga restart.<etapa>. Si un job se corta por walltime, el siguiente sigue desde la última etapa completa.
+# Si LAMMPS termina sin escribir el restart (explosión = fix halt, u otro error), escribe FALLO y los jobs siguientes no corren hasta que
+# se resuelva a mano (README.md, "Si una etapa explota").
+# Receta paralela de sol67 (rate_2e10/ESTADO_PROYECTO_meltquench_1e10.md): lammps/2025, OMP_NUM_THREADS=1, hostfile manual y los 4 flags de mpiexec.
+#PBS -q long
+#PBS -l walltime=72:00:00
+#PBS -j oe
+set -u
+cd "$REPDIR"
+if [ -f FALLO ]; then echo "$(date): hay FALLO en $REPDIR ($(cat FALLO)); no corro nada"; exit 1; fi
+if [ -f TERMINADO ]; then echo "$(date): $REPDIR ya está TERMINADO"; exit 0; fi
+module load lammps/2025
+export OMP_NUM_THREADS=1
+NP=${NP:-64}
+HF=hostfile.${PBS_JOBID%%.*}
+sort -u "$PBS_NODEFILE" | awk -v n="$NP" '{print $1" slots="n}' > "$HF"
+for st in $(cat etapas.txt); do
+  [ -f "restart.$st" ] && continue
+  rs=0; [ -f "reseed.$st" ] && rs=$(cat "reseed.$st")
+  echo "$(date): empieza $st (reseed=$rs, NP=$NP, job $PBS_JOBID)" >> bitacora_corrida.txt
+  mpiexec --mca ras ^tm --bind-to core --map-by core --report-bindings -hostfile "$HF" -n "$NP" \
+          lmp -in "in.$st" -var reseed "$rs" -log "log.$st.${PBS_JOBID%%.*}"
+  if [ ! -f "restart.$st" ]; then
+    echo "$st sin restart al terminar LAMMPS ($(date), job $PBS_JOBID); ver log.$st.${PBS_JOBID%%.*}" > FALLO
+    echo "$(date): FALLO en $st" >> bitacora_corrida.txt; exit 1
+  fi
+  echo "$(date): termina $st" >> bitacora_corrida.txt
+done
+echo "$(date)" > TERMINADO; echo "$(date): réplica TERMINADA" >> bitacora_corrida.txt

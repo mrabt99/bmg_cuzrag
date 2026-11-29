@@ -1,0 +1,1 @@
+1e12u: K=3 confiab 0.255 techo 0.634 R_p 0.588 [0.487,0.692] R2 0.007/0.005 explica 0.027 | q: confiab 0.537 R2 0.056/0.041 explica 0.104 | AUC 0.594 dAUC_ico +0.0104

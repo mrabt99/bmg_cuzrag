@@ -1,0 +1,54 @@
+2026-11-18 08:39:20 isoconf_analisis  ['2e10', '1e11', '1e12u', 'qgrad_ext']
+  2e10 seed 1: pico ε = 0.0605, activos 2.847%, R = 0.484, umbral propio/orig 11.159/10.635, |Δx0|max 0.0e+00 Å
+  2e10 seed 2: pico ε = 0.0605, activos 3.078%, R = 0.229, umbral propio/orig 10.504/10.635, |Δx0|max 0.0e+00 Å
+  2e10 seed 3: pico ε = 0.0615, activos 3.366%, R = 0.303, umbral propio/orig 11.595/10.635, |Δx0|max 0.0e+00 Å
+  2e10 seed 4: pico ε = 0.0635, activos 2.531%, R = 0.303, umbral propio/orig 9.468/10.635, |Δx0|max 0.0e+00 Å
+  2e10 seed 5: pico ε = 0.0585, activos 2.768%, R = 0.331, umbral propio/orig 9.436/10.635, |Δx0|max 0.0e+00 Å
+  2e10 seed 6: pico ε = 0.0635, activos 3.142%, R = 0.360, umbral propio/orig 10.359/10.635, |Δx0|max 0.0e+00 Å
+  2e10 seed 7: pico ε = 0.0645, activos 3.085%, R = 0.413, umbral propio/orig 9.483/10.635, |Δx0|max 0.0e+00 Å
+  2e10 seed 8: pico ε = 0.0605, activos 3.055%, R = 0.297, umbral propio/orig 11.013/10.635, |Δx0|max 0.0e+00 Å
+  2e10 seed 9: pico ε = 0.0595, activos 2.667%, R = 0.435, umbral propio/orig 11.625/10.635, |Δx0|max 0.0e+00 Å
+  2e10 seed 10: pico ε = 0.0665, activos 5.411%, R = 0.409, umbral propio/orig 9.480/10.635, |Δx0|max 0.0e+00 Å
+   continua q: confiabilidad 0.883, R² M4 0.084 (sin ico 0.061) -> explica 9.5%; q(Cu-ico) - q(otro Cu) = -0.122 décadas
+== 2e10: K = 10, confiabilidad (Spearman-Brown) 0.633, techo AUC 0.825 (0.753-0.849); R_p 0.358 [0.278, 0.440]; R² M4 0.009 (sin ico 0.005) -> explica 1.4% de lo reproducible; AUC por réplica con M4 entrenado en p 0.586, ΔAUC_ico +0.0195; p ≥ 0,5: 1.40% (Cu-ico 0.50%, otro Cu 1.94%)
+   control seed 0: pico 0.0655 (orig 0.0615), rms Δσ 0.0317 GPa; Spearman D2 por ventana 1.00 1.00 0.35 0.16 0.19 0.22 0.20 0.18 0.14 0.13 0.09 0.06
+  1e11 seed 1: pico ε = 0.0615, activos 2.797%, R = 0.484, umbral propio/orig 12.591/12.828, |Δx0|max 0.0e+00 Å
+  1e11 seed 2: pico ε = 0.0575, activos 2.904%, R = 0.484, umbral propio/orig 12.401/12.828, |Δx0|max 0.0e+00 Å
+  1e11 seed 3: pico ε = 0.0575, activos 2.728%, R = 0.259, umbral propio/orig 12.862/12.828, |Δx0|max 0.0e+00 Å
+  1e11 seed 4: pico ε = 0.0625, activos 2.609%, R = 0.417, umbral propio/orig 12.234/12.828, |Δx0|max 0.0e+00 Å
+  1e11 seed 5: pico ε = 0.0585, activos 2.812%, R = 0.374, umbral propio/orig 11.389/12.828, |Δx0|max 0.0e+00 Å
+  1e11 seed 6: pico ε = 0.0585, activos 2.617%, R = 0.275, umbral propio/orig 12.390/12.828, |Δx0|max 0.0e+00 Å
+  1e11 seed 7: pico ε = 0.0625, activos 2.841%, R = 0.322, umbral propio/orig 11.857/12.828, |Δx0|max 0.0e+00 Å
+  1e11 seed 8: pico ε = 0.0605, activos 2.454%, R = 0.285, umbral propio/orig 10.781/12.828, |Δx0|max 0.0e+00 Å
+  1e11 seed 9: pico ε = 0.0615, activos 3.044%, R = 0.444, umbral propio/orig 12.317/12.828, |Δx0|max 0.0e+00 Å
+  1e11 seed 10: pico ε = 0.0605, activos 2.481%, R = 0.327, umbral propio/orig 12.458/12.828, |Δx0|max 0.0e+00 Å
+   continua q: confiabilidad 0.885, R² M4 0.076 (sin ico 0.054) -> explica 8.6%; q(Cu-ico) - q(otro Cu) = -0.127 décadas
+== 1e11: K = 10, confiabilidad (Spearman-Brown) 0.620, techo AUC 0.817 (0.799-0.831); R_p 0.369 [0.299, 0.454]; R² M4 0.010 (sin ico 0.007) -> explica 1.6% de lo reproducible; AUC por réplica con M4 entrenado en p 0.598, ΔAUC_ico +0.0179; p ≥ 0,5: 1.13% (Cu-ico 0.27%, otro Cu 1.67%)
+   control seed 0: pico 0.0575 (orig 0.0615), rms Δσ 0.0214 GPa; Spearman D2 por ventana 1.00 1.00 0.37 0.17 0.20 0.20 0.18 0.13 0.12 0.06 0.08 0.06
+  1e12u seed 1: pico ε = 0.0535, activos 1.999%, R = 0.486, umbral propio/orig 13.324/13.594, |Δx0|max 0.0e+00 Å
+  1e12u seed 2: pico ε = 0.0565, activos 3.442%, R = 0.546, umbral propio/orig 12.606/13.594, |Δx0|max 0.0e+00 Å
+  1e12u seed 3: pico ε = 0.0575, activos 3.610%, R = 0.586, umbral propio/orig 13.950/13.594, |Δx0|max 0.0e+00 Å
+  1e12u seed 4: pico ε = 0.0555, activos 3.781%, R = 0.466, umbral propio/orig 13.069/13.594, |Δx0|max 0.0e+00 Å
+  1e12u seed 5: pico ε = 0.0535, activos 2.036%, R = 0.532, umbral propio/orig 13.955/13.594, |Δx0|max 0.0e+00 Å
+  1e12u seed 6: pico ε = 0.0585, activos 3.697%, R = 0.479, umbral propio/orig 13.430/13.594, |Δx0|max 0.0e+00 Å
+  1e12u seed 7: pico ε = 0.0625, activos 3.447%, R = 0.540, umbral propio/orig 13.973/13.594, |Δx0|max 0.0e+00 Å
+  1e12u seed 8: pico ε = 0.0545, activos 1.797%, R = 0.539, umbral propio/orig 12.412/13.594, |Δx0|max 0.0e+00 Å
+  1e12u seed 9: pico ε = 0.0545, activos 1.974%, R = 0.372, umbral propio/orig 13.949/13.594, |Δx0|max 0.0e+00 Å
+  1e12u seed 10: pico ε = 0.0545, activos 1.921%, R = 0.594, umbral propio/orig 12.451/13.594, |Δx0|max 0.0e+00 Å
+   continua q: confiabilidad 0.872, R² M4 0.079 (sin ico 0.059) -> explica 9.0%; q(Cu-ico) - q(otro Cu) = -0.119 décadas
+== 1e12u: K = 10, confiabilidad (Spearman-Brown) 0.571, techo AUC 0.794 (0.756-0.834); R_p 0.515 [0.429, 0.605]; R² M4 0.012 (sin ico 0.009) -> explica 2.1% de lo reproducible; AUC por réplica con M4 entrenado en p 0.600, ΔAUC_ico +0.0153; p ≥ 0,5: 0.90% (Cu-ico 0.59%, otro Cu 1.27%)
+   control seed 0: pico 0.0605 (orig 0.0615), rms Δσ 0.0306 GPa; Spearman D2 por ventana 1.00 0.99 0.35 0.18 0.21 0.15 0.15 0.13 0.06 0.05 0.05 0.04
+  qgrad_ext seed 1: pico ε = 0.0705, activos 5.368%, R = 0.306, umbral propio/orig 9.763/8.600, |Δx0|max 0.0e+00 Å
+  qgrad_ext seed 2: pico ε = 0.0635, activos 2.946%, R = 0.255, umbral propio/orig 8.882/8.600, |Δx0|max 0.0e+00 Å
+  qgrad_ext seed 3: pico ε = 0.0625, activos 2.698%, R = 0.250, umbral propio/orig 9.205/8.600, |Δx0|max 0.0e+00 Å
+  qgrad_ext seed 4: pico ε = 0.0625, activos 2.719%, R = 0.197, umbral propio/orig 8.266/8.600, |Δx0|max 0.0e+00 Å
+  qgrad_ext seed 5: pico ε = 0.0675, activos 5.376%, R = 0.322, umbral propio/orig 9.147/8.600, |Δx0|max 0.0e+00 Å
+  qgrad_ext seed 6: pico ε = 0.0665, activos 4.916%, R = 0.305, umbral propio/orig 8.825/8.600, |Δx0|max 0.0e+00 Å
+  qgrad_ext seed 7: pico ε = 0.0615, activos 3.105%, R = 0.273, umbral propio/orig 8.788/8.600, |Δx0|max 0.0e+00 Å
+  qgrad_ext seed 8: pico ε = 0.0655, activos 5.179%, R = 0.324, umbral propio/orig 9.092/8.600, |Δx0|max 0.0e+00 Å
+  qgrad_ext seed 9: pico ε = 0.0665, activos 5.605%, R = 0.327, umbral propio/orig 9.496/8.600, |Δx0|max 0.0e+00 Å
+  qgrad_ext seed 10: pico ε = 0.0695, activos 5.450%, R = 0.347, umbral propio/orig 8.417/8.600, |Δx0|max 0.0e+00 Å
+   continua q: confiabilidad 0.885, R² M4 0.109 (sin ico 0.078) -> explica 12.3%; q(Cu-ico) - q(otro Cu) = -0.128 décadas
+== qgrad_ext: K = 10, confiabilidad (Spearman-Brown) 0.666, techo AUC 0.836 (0.804-0.879); R_p 0.301 [0.252, 0.351]; R² M4 0.015 (sin ico 0.009) -> explica 2.3% de lo reproducible; AUC por réplica con M4 entrenado en p 0.602, ΔAUC_ico +0.0256; p ≥ 0,5: 2.08% (Cu-ico 0.74%, otro Cu 2.67%)
+   control seed 0: pico 0.0635 (orig 0.0675), rms Δσ 0.0330 GPa; Spearman D2 por ventana 1.00 1.00 0.39 0.17 0.17 0.18 0.19 0.18 0.16 0.15 0.12 0.10
+2026-11-18 08:41:42 listo

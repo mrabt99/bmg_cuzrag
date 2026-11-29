@@ -1,0 +1,19 @@
+#!/bin/bash
+# Fase 0 en sol67: validación (energía del vidrio 1e12u) + benchmark (5000 pasos). ~10-15 min.
+# Lanzar desde validacion/:  qsub -l select=1:ncpus=128:c128=True -v NP=64 validar.pbs
+#                       y    qsub -l select=1:ncpus=48:c48=True  -v NP=24 validar.pbs   (para comparar clases)
+#PBS -N validar_rep
+#PBS -q long
+#PBS -l walltime=01:00:00
+#PBS -j oe
+set -u
+cd "$PBS_O_WORKDIR"
+module load lammps/2025
+export OMP_NUM_THREADS=1
+NP=${NP:-64}; J=${PBS_JOBID%%.*}
+sort -u "$PBS_NODEFILE" | awk -v n="$NP" '{print $1" slots="n}' > hostfile.$J
+R="mpiexec --mca ras ^tm --bind-to core --map-by core --report-bindings -hostfile hostfile.$J -n $NP"
+$R lmp -in in.validacion -log log.validacion.$J
+$R lmp -in in.benchmark  -log log.benchmark.np$NP.$J
+grep "### VALIDACION" log.validacion.$J
+grep "Performance" log.benchmark.np$NP.$J

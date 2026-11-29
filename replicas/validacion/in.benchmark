@@ -1,0 +1,14 @@
+# Benchmark en sol67: 5000 pasos NPT a 300 K del vidrio 1e12u (65536 átomos, EAM). Mirar "timesteps/s" en la línea "Performance".
+# Con eso se calculan las horas de cada réplica (README.md, tabla de pasos).
+units           metal
+atom_style      atomic
+boundary        p p p
+read_data       data.glass300K_N65536_1e12
+pair_style      eam/alloy
+pair_coeff      * * ../comun/ZrCuAg.lammps.eam Zr Cu Ag
+neighbor        2.0 bin
+neigh_modify    delay 0 every 1 check yes
+timestep        0.001
+thermo          1000
+fix             b all npt temp 300.0 300.0 0.1 iso 0.0 0.0 10.0
+run             5000

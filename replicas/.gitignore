@@ -1,0 +1,17 @@
+# Resultados de las corridas en sol67 y paquetes de ida y vuelta: no van a git
+restart.*
+dump.*
+log.*
+*.dump
+data.glass300K_*_s*
+bitacora_corrida.txt
+FALLO
+TERMINADO
+reseed.*
+hostfile.*
+*.o[0-9]*
+*.tar
+*.tar.gz
+*.sha256
+analisis/cache_voronoi/
+copypaste.txt
